@@ -60,37 +60,32 @@
     <h1>QUEST Study Hub</h1>
     <h1 id="department-title">Past Papers</h1>
 
-    <div class="container">
+    <div class="container" id="batch-container"></div>
 
-        <div class="card">
-            <h2>23 Batch</h2>
-            <a href="semester.html">View Papers</a>
-        </div>
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const department = params.get("department") || "BAE";
 
-        <div class="card">
-            <h2>24 Batch</h2>
-            <a href="semester.html">View Papers</a>
-        </div>
+        document.getElementById("department-title").textContent =
+            department + " Past Papers";
 
-        <div class="card">
-            <h2>25 Batch</h2>
-            <a href="semester.html">View Papers</a>
-        </div>
+        const batches = [23, 24, 25, 26];
+        const container = document.getElementById("batch-container");
 
-        <div class="card">
-            <h2>26 Batch</h2>
-            <a href="semester.html">View Papers</a>
-        </div>
+        batches.forEach(batch => {
+            const card = document.createElement("div");
+            card.className = "card";
 
-    </div>
-<script>
-const params = new URLSearchParams(window.location.search);
-const department = params.get("department");
+            card.innerHTML = `
+                <h2>${batch}${department}</h2>
+                <a href="semester.html?department=${encodeURIComponent(department)}&batch=${batch}">
+                    View Papers
+                </a>
+            `;
 
-if (department) {
-    document.getElementById("department-title").textContent =
-        department + " Past Papers";
-}
-</script>
+            container.appendChild(card);
+        });
+    </script>
+
 </body>
 </html>

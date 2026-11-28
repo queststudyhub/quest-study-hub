@@ -58,51 +58,90 @@
 <body>
 
     <h1>QUEST Study Hub</h1>
-    <h1>Select Semester</h1>
+    <h1 id="page-title">Select Semester</h1>
 
     <div class="container">
 
         <div class="card">
             <h2>1st Semester</h2>
-            <a href="exam-type.html">View Papers</a>
+            <a href="#" data-semester="1">View Papers</a>
         </div>
 
         <div class="card">
             <h2>2nd Semester</h2>
-            <a href="exam-type.html">View Papers</a>
+            <a href="#" data-semester="2">View Papers</a>
         </div>
 
         <div class="card">
             <h2>3rd Semester</h2>
-            <a href="exam-type.html">View Papers</a>
+            <a href="#" data-semester="3">View Papers</a>
         </div>
 
         <div class="card">
             <h2>4th Semester</h2>
-            <a href="exam-type.html">View Papers</a>
+            <a href="#" data-semester="4">View Papers</a>
         </div>
 
         <div class="card">
             <h2>5th Semester</h2>
-           <a href="exam-type.html">View Papers</a>
+            <a href="#" data-semester="5">View Papers</a>
         </div>
 
         <div class="card">
             <h2>6th Semester</h2>
-            <a href="exam-type.html">View Papers</a>
+            <a href="#" data-semester="6">View Papers</a>
         </div>
 
         <div class="card">
             <h2>7th Semester</h2>
-            <a href="exam-type.html">View Papers</a>
+            <a href="#" data-semester="7">View Papers</a>
         </div>
 
         <div class="card">
             <h2>8th Semester</h2>
-           <a href="exam-type.html">View Papers</a>
+            <a href="#" data-semester="8">View Papers</a>
         </div>
 
     </div>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+
+        const department = params.get("department") || "BAE";
+        const batch = params.get("batch") || "25";
+
+        const departmentNames = {
+            BAE: "Building & Architectural Engineering",
+            ME: "Mechanical Engineering",
+            Physics: "Physics",
+            Chemistry: "Chemistry",
+            CE: "Civil Engineering",
+            CET: "Civil Engineering Technology",
+            IME: "Industrial Manufacturing Engineering",
+            English: "English",
+            Math: "Mathematics",
+            CS: "Computer Science",
+            IT: "Information Technology",
+            AI: "Artificial Intelligence",
+            CyberSecurity: "Cyber Security",
+            CSE: "Computer System Engineering"
+        };
+
+        const fullName = departmentNames[department] || department;
+
+        document.getElementById("page-title").textContent =
+            batch + department + " | " + fullName + " | Select Semester";
+
+        document.querySelectorAll("[data-semester]").forEach(link => {
+            const semester = link.dataset.semester;
+
+            link.href =
+                "exam-type.html?department=" +
+                encodeURIComponent(department) +
+                "&batch=" + encodeURIComponent(batch) +
+                "&semester=" + semester;
+        });
+    </script>
 
 </body>
 </html>

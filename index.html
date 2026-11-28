@@ -13,7 +13,6 @@
 
 <!-- Header -->
 
-<!-- Header -->
 <header>
     <div class="animated-logo">
         <img src="quest-study-hub-logo.png" alt="QUEST Study Hub">
@@ -115,51 +114,80 @@
         searchMaterials();
     }
 };
+
 function searchMaterials() {
 
-    let input = document.getElementById("searchInput").value.toLowerCase().trim();
-    let results = document.getElementById("searchResults");
-    let homeCards = document.getElementById("homeCards");
+    const input = document.getElementById("searchInput").value
+        .toLowerCase()
+        .replace(/[^a-z0-9]/g, "");
+
+    const results = document.getElementById("searchResults");
+    const homeCards = document.getElementById("homeCards");
 
     results.innerHTML = "";
 
-    if (input === "") {
+    if (!input) {
         homeCards.style.display = "";
         return;
     }
 
     homeCards.style.display = "none";
 
-    let materials = [
-        {
-    name: "Past Papers",
-    description: "All department previous exam papers",
-    link: "past-papers.html"
-},
-{ name: "Civil Engineering", description: "Civil Engineering past papers", link: "department-years.html?department=Civil%20Engineering" },
-{ name: "Building & Architectural Engineering", description: "BAE past papers", link: "department-years.html?department=Building%20%26%20Architectural%20Engineering" },
-{ name: "Civil Engineering Technology", description: "Civil Engineering Technology past papers", link: "department-years.html?department=Civil%20Engineering%20Technology" },
-{ name: "Industrial Manufacturing Engineering", description: "Industrial Manufacturing past papers", link: "department-years.html?department=Industrial%20Manufacturing%20Engineering" },
-{ name: "Mechanical Engineering", description: "Mechanical Engineering past papers", link: "department-years.html?department=Mechanical%20Engineering" },
-{ name: "English", description: "English past papers", link: "department-years.html?department=English" },
-{ name: "Chemistry", description: "Chemistry past papers", link: "department-years.html?department=Chemistry" },
-{ name: "Physics", description: "Physics past papers", link: "department-years.html?department=Physics" },
-{ name: "Mathematics", description: "Mathematics past papers", link: "department-years.html?department=Mathematics" },
-{ name: "Computer Science", description: "Computer Science past papers", link: "department-years.html?department=Computer%20Science" },
-{ name: "Information Technology", description: "IT past papers", link: "department-years.html?department=Information%20Technology" },
-{ name: "Artificial Intelligence", description: "AI past papers", link: "department-years.html?department=Artificial%20Intelligence" },
-{ name: "Cyber Security", description: "Cyber Security past papers", link: "department-years.html?department=Cyber%20Security" },
-{ name: "Computer System Engineering", description: "Computer System Engineering past papers", link: "department-years.html?department=Computer%20System%20Engineering" },
-        {
-            name: "Notes",
-            description: "Subject wise university notes",
-            link: "notes.html"
-        },
-        {
-            name: "Notifications",
-            description: "University announcements and updates",
-            link: "notifications.html"
-        },
+    const departments = [
+        { name: "Building & Architectural Engineering", short: "BAE" },
+        { name: "Mechanical Engineering", short: "ME" },
+        { name: "Physics", short: "Physics" },
+        { name: "Chemistry", short: "Chemistry" },
+        { name: "Civil Engineering", short: "CE" },
+        { name: "Civil Engineering Technology", short: "CET" },
+        { name: "Industrial Manufacturing Engineering", short: "IME" },
+        { name: "English", short: "English" },
+        { name: "Mathematics", short: "Math" },
+        { name: "Computer Science", short: "CS" },
+        { name: "Information Technology", short: "IT" },
+        { name: "Artificial Intelligence", short: "AI" },
+        { name: "Cyber Security", short: "CyberSecurity" },
+        { name: "Computer System Engineering", short: "CSE" }
+    ];
+
+    const batchResults = [];
+
+    departments.forEach(dept => {
+
+        [23, 24, 25, 26].forEach(batch => {
+
+            const title = batch + dept.short;
+
+            const aliases = [
+                title,
+                batch + " " + dept.short,
+                batch + dept.name,
+                batch + dept.name + " past paper",
+                batch + dept.short + " past paper",
+                batch + dept.name + " past papers",
+                batch + dept.short + " past papers"
+            ].map(value => value.toLowerCase().replace(/[^a-z0-9]/g, ""));
+
+            if (aliases.includes(input)) {
+
+                batchResults.push({
+                    name: title + " Past Papers",
+                    description: dept.name + " | " + batch + " Batch",
+
+                    // Direct link to selected batch's semester page
+                    link: "semester.html?department=" +
+                        encodeURIComponent(dept.short) +
+                        "&batch=" + batch
+                });
+
+            }
+        });
+    });
+
+    const materials = [
+        { name: "Notes", description: "Subject wise university notes", link: "notes.html" },
+        { name: "Past Papers", description: "All department previous exam papers", link: "past-papers.html" },
+        { name: "Notifications", description: "University announcements and updates", link: "notifications.html" },
         { name: "Linear Algebra", description: "Mathematics notes", link: "subject-notes/linear-algebra.html" },
         { name: "Statistics & Probability", description: "Statistics notes", link: "subject-notes/statistics.html" },
         { name: "Fine Arts", description: "Fine Arts notes", link: "subject-notes/fine-arts.html" },
@@ -180,17 +208,22 @@ function searchMaterials() {
         { name: "Engineering Drawing", description: "Drawing notes", link: "subject-notes/engineering-drawing.html" }
     ];
 
-    let found = materials.filter(function(item) {
-        let text = (item.name + " " + item.description).toLowerCase();
+    const normalResults = materials.filter(item => {
+        const text = (item.name + " " + item.description)
+            .toLowerCase()
+            .replace(/[^a-z0-9]/g, "");
+
         return text.includes(input);
     });
+
+    const found = [...batchResults, ...normalResults];
 
     if (found.length === 0) {
         results.innerHTML = "<p>No results found.</p>";
         return;
     }
 
-    found.forEach(function(item) {
+    found.forEach(item => {
         results.innerHTML += `
             <div class="card">
                 <h3>${item.name}</h3>
