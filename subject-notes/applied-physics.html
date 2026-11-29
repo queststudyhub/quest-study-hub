@@ -161,33 +161,44 @@
             }
         }
 
-        async function renderPage(pageNumber) {
-            const page = await pdfDocument.getPage(pageNumber);
-            const originalViewport = page.getViewport({ scale: 1 });
+       
+async function renderPage(pageNumber) {
+    const page = await pdfDocument.getPage(pageNumber);
+    const viewer = document.getElementById("pdf-viewer");
 
-            const scale = Math.min(
-                (document.getElementById("pdf-viewer").clientWidth - 30) /
-                originalViewport.width,
-                2
-            );
+    const originalViewport = page.getViewport({ scale: 1 });
 
-            const viewport = page.getViewport({ scale });
+    const displayScale =
+        (viewer.clientWidth - 30) / originalViewport.width;
 
-            canvas.width = viewport.width;
-            canvas.height = viewport.height;
+    const pixelRatio = Math.min(
+        Math.max(window.devicePixelRatio || 1, 2),
+        4
+    );
 
-            await page.render({
-                canvasContext: context,
-                viewport: viewport
-            }).promise;
+    const viewport = page.getViewport({
+        scale: displayScale * pixelRatio
+    });
 
-            document.getElementById("page-info").textContent =
-                "Page " + pageNumber + " of " + pdfDocument.numPages;
+    canvas.width = Math.floor(viewport.width);
+    canvas.height = Math.floor(viewport.height);
 
-            document.getElementById("prev").disabled = pageNumber <= 1;
-            document.getElementById("next").disabled =
-                pageNumber >= pdfDocument.numPages;
-        }
+    canvas.style.width = "100%";
+    canvas.style.height = "auto";
+
+    await page.render({
+        canvasContext: context,
+        viewport: viewport
+    }).promise;
+
+    document.getElementById("page-info").textContent =
+        "Page " + pageNumber + " of " + pdfDocument.numPages;
+
+    document.getElementById("prev").disabled = pageNumber <= 1;
+    document.getElementById("next").disabled =
+        pageNumber >= pdfDocument.numPages;
+}
+
 
         document.getElementById("prev").addEventListener("click", () => {
             if (pdfDocument && currentPage > 1) {
