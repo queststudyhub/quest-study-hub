@@ -36,16 +36,30 @@
         #pdf-viewer {
             display: none;
             background: white;
-            padding: 20px;
+            padding: 15px;
             margin: 25px auto;
             max-width: 1000px;
             border-radius: 10px;
         }
 
-        #pdf-viewer iframe {
+        .pdf-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        #pdf-canvas {
+            display: block;
             width: 100%;
-            height: 700px;
-            border: none;
+            height: auto;
+            border: 1px solid #ddd;
+        }
+
+        #pdf-status {
+            text-align: center;
         }
     </style>
 </head>
@@ -86,11 +100,16 @@
 
     <div id="pdf-viewer">
         <h3>Applied Physics Lecture 1</h3>
-        <button class="pdf-button" onclick="closePDF()">Close PDF</button>
 
-        <iframe
-            src="pdfs/applied-physics-lecture-1.pdf">
-        </iframe>
+        <div class="pdf-controls">
+            <button class="pdf-button" id="prev">Previous</button>
+            <span id="page-info">Loading PDF...</span>
+            <button class="pdf-button" id="next">Next</button>
+            <button class="pdf-button" onclick="closePDF()">Close PDF</button>
+        </div>
+
+        <p id="pdf-status"></p>
+        <canvas id="pdf-canvas"></canvas>
     </div>
 
     <footer>
@@ -99,10 +118,90 @@
         <p>© 2026 QUEST Study Hub. All Rights Reserved.</p>
     </footer>
 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
     <script>
-        function showPDF() {
+        const pdfUrl = "pdfs/applied-physics-lecture-1.pdf";
+
+        pdfjsLib.GlobalWorkerOptions.workerSrc =
+            "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+        let pdfDocument = null;
+        let currentPage = 1;
+
+        const canvas = document.getElementById("pdf-canvas");
+        const context = canvas.getContext("2d");
+
+        async function showPDF() {
             document.getElementById("pdf-viewer").style.display = "block";
+
+            if (pdfDocument) {
+                renderPage(currentPage);
+                return;
+            }
+
+            try {
+                document.getElementById("pdf-status").textContent =
+                    "Please wait, PDF is loading...";
+
+                pdfDocument = await pdfjsLib.getDocument(pdfUrl).promise;
+
+                document.getElementById("pdf-status").textContent = "";
+                renderPage(currentPage);
+
+                document.getElementById("pdf-viewer").scrollIntoView({
+                    behavior: "smooth"
+                });
+
+            } catch (error) {
+                document.getElementById("pdf-status").textContent =
+                    "PDF load nahi hui. File path check karein.";
+
+                console.error(error);
+            }
         }
+
+        async function renderPage(pageNumber) {
+            const page = await pdfDocument.getPage(pageNumber);
+            const originalViewport = page.getViewport({ scale: 1 });
+
+            const scale = Math.min(
+                (document.getElementById("pdf-viewer").clientWidth - 30) /
+                originalViewport.width,
+                2
+            );
+
+            const viewport = page.getViewport({ scale });
+
+            canvas.width = viewport.width;
+            canvas.height = viewport.height;
+
+            await page.render({
+                canvasContext: context,
+                viewport: viewport
+            }).promise;
+
+            document.getElementById("page-info").textContent =
+                "Page " + pageNumber + " of " + pdfDocument.numPages;
+
+            document.getElementById("prev").disabled = pageNumber <= 1;
+            document.getElementById("next").disabled =
+                pageNumber >= pdfDocument.numPages;
+        }
+
+        document.getElementById("prev").addEventListener("click", () => {
+            if (pdfDocument && currentPage > 1) {
+                currentPage--;
+                renderPage(currentPage);
+            }
+        });
+
+        document.getElementById("next").addEventListener("click", () => {
+            if (pdfDocument && currentPage < pdfDocument.numPages) {
+                currentPage++;
+                renderPage(currentPage);
+            }
+        });
 
         function closePDF() {
             document.getElementById("pdf-viewer").style.display = "none";
