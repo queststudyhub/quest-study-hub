@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -58,23 +59,75 @@
 
 <body>
 
-    <h1>Select Exam Type</h1>
+    <h1 id="page-title">Select Exam Type</h1>
 
     <div class="container">
 
         <div class="card">
             <h2>Mid-Term Exam</h2>
             <p>Mid-Term Past Papers</p>
-            <a href="past-papers/Building-Architectural-Engineering/25-Batch/3rd-Semester/Mid-Term/index.html">View Papers</a>
+            <a id="mid-link" href="#">View Papers</a>
         </div>
 
         <div class="card">
             <h2>Final Exam</h2>
             <p>Final Exam Past Papers</p>
-            <a href="#">View Papers</a>
+            <a id="final-link" href="#">View Papers</a>
         </div>
 
     </div>
+
+    
+<script>
+    const params = new URLSearchParams(window.location.search);
+
+    const department = params.get("department") || "BAE";
+    const batch = params.get("batch") || "25";
+    const semester = params.get("semester") || "1";
+
+    const semesterNames = {
+        "1": "1st",
+        "2": "2nd",
+        "3": "3rd",
+        "4": "4th",
+        "5": "5th",
+        "6": "6th",
+        "7": "7th",
+        "8": "8th"
+    };
+
+    const semesterName = semesterNames[semester] || semester + "th";
+
+    document.getElementById("page-title").textContent =
+        batch + department + " | " + semesterName + " Semester | Select Exam Type";
+
+    const isAvailable =
+        department === "BAE" &&
+        batch === "25" &&
+        semester === "3";
+
+    const midLink = document.getElementById("mid-link");
+    const finalLink = document.getElementById("final-link");
+
+    if (isAvailable) {
+        midLink.href =
+            "past-papers/Building-Architectural-Engineering/25-Batch/3rd-Semester/Mid-Term/index.html";
+        midLink.textContent = "View Papers";
+    } else {
+        midLink.href = "#";
+        midLink.textContent = "Papers Not Available Yet";
+        midLink.style.background = "#777";
+        midLink.style.cursor = "default";
+        midLink.onclick = event => event.preventDefault();
+    }
+
+    finalLink.href = "#";
+    finalLink.textContent = "Papers Not Available Yet";
+    finalLink.style.background = "#777";
+    finalLink.style.cursor = "default";
+    finalLink.onclick = event => event.preventDefault();
+</script>
+
 
 </body>
 </html>
