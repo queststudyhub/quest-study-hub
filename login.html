@@ -1,0 +1,505 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | QUEST Study Hub</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f2f6fa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            width: 100%;
+            max-width: 400px;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #102A43;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .tabs button {
+            width: 50%;
+            padding: 11px;
+            border: none;
+            background: #e8eef3;
+            cursor: pointer;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .tabs button.active {
+            background: #102A43;
+            color: white;
+        }
+
+        .field {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            color: #333;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            background: #087F8C;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 5px;
+        }
+
+        .submit-btn:hover {
+            background: #066873;
+        }
+
+        #message {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #087F8C;
+            text-decoration: none;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+      
+/* NEW SLIDING LOGIN SIGNUP DESIGN */
+
+.container {
+    position: relative;
+    width: 100%;
+    max-width: 850px;
+    min-height: 520px;
+    padding: 0;
+    overflow: hidden;
+    border-radius: 18px;
+}
+
+.form-panel {
+    position: absolute;
+    top: 0;
+    width: 50%;
+    height: 100%;
+    padding: 40px 35px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: white;
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.login-panel {
+    left: 0;
+    opacity: 1;
+    z-index: 2;
+}
+
+.signup-panel {
+    left: 50%;
+    opacity: 0;
+    z-index: 1;
+}
+
+.overlay-panel {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 50%;
+    height: 100%;
+    padding: 40px;
+    background: linear-gradient(135deg, #102A43, #087F8C);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    z-index: 3;
+    transition: transform 0.7s ease-in-out;
+}
+
+.overlay-panel h2 {
+    font-size: 30px;
+    margin-bottom: 18px;
+}
+
+.overlay-panel p {
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.overlay-panel button {
+    padding: 12px 35px;
+    border: 2px solid white;
+    border-radius: 25px;
+    background: transparent;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.overlay-panel button:hover {
+    background: white;
+    color: #102A43;
+}
+
+/* Signup Mode */
+
+.container.signup-mode .overlay-panel {
+    transform: translateX(-100%);
+}
+
+.container.signup-mode .login-panel {
+    opacity: 0;
+    transform: translateX(-20%);
+    z-index: 1;
+}
+
+.container.signup-mode .signup-panel {
+    opacity: 1;
+    transform: translateX(0);
+    z-index: 2;
+}
+
+/* Back to Home */
+
+.container .back {
+    position: absolute;
+    bottom: 15px;
+    left: 0;
+    width: 50%;
+    z-index: 5;
+    margin: 0;
+}
+
+/* Mobile Layout */
+
+@media (max-width: 650px) {
+    body {
+        padding: 12px;
+    }
+
+    .container {
+        min-height: 650px;
+    }
+
+    .form-panel {
+        width: 100%;
+        height: 100%;
+        padding: 35px 25px;
+    }
+
+    .login-panel,
+    .signup-panel {
+        left: 0;
+    }
+
+    .overlay-panel {
+        top: auto;
+        bottom: 0;
+        width: 100%;
+        height: 180px;
+        padding: 20px;
+    }
+
+    .overlay-panel h2 {
+        font-size: 23px;
+    }
+
+    .overlay-panel p {
+        margin-bottom: 12px;
+    }
+
+    .container.signup-mode .overlay-panel {
+        transform: none;
+    }
+
+    .container.signup-mode .login-panel {
+        display: none;
+    }
+
+    .container.signup-mode .signup-panel {
+        display: flex;
+    }
+
+    .container:not(.signup-mode) .signup-panel {
+        display: none;
+    }
+
+    .container .back {
+        bottom: 185px;
+        width: 100%;
+    }
+}
+ 
+    </style>
+</head>
+
+<body>
+
+    
+<div class="container" id="authContainer">
+
+    <!-- Login Form -->
+    <div class="form-panel login-panel">
+        <h1>Welcome Back!</h1>
+        <p class="subtitle">Login to QUEST Study Hub</p>
+
+        <form id="loginForm">
+            <div class="field">
+                <label for="loginEmail">Email Address</label>
+                <input type="email" id="loginEmail"
+                    placeholder="Enter your email" required>
+            </div>
+
+            <div class="field">
+                <label for="loginPassword">Password</label>
+                <input type="password" id="loginPassword"
+                    placeholder="Enter password" required>
+            </div>
+
+            <button type="submit" class="submit-btn">
+                Login
+            </button>
+        </form>
+
+        <p id="loginMessage" aria-live="polite"></p>
+    </div>
+
+    <!-- Sign Up Form -->
+    <div class="form-panel signup-panel">
+        <h1>Create Account</h1>
+        <p class="subtitle">Join QUEST Study Hub</p>
+
+        <form id="signupForm">
+            <div class="field">
+                <label for="signupName">Full Name</label>
+                <input type="text" id="signupName"
+                    placeholder="Enter your name" required>
+            </div>
+
+            <div class="field">
+                <label for="signupEmail">Email Address</label>
+                <input type="email" id="signupEmail"
+                    placeholder="Enter your email" required>
+            </div>
+
+            <div class="field">
+                <label for="signupPassword">Password</label>
+                <input type="password" id="signupPassword"
+                    placeholder="Create password" minlength="6" required>
+            </div>
+
+            <button type="submit" class="submit-btn">
+                Create Account
+            </button>
+        </form>
+
+        <p id="signupMessage" aria-live="polite"></p>
+    </div>
+
+    <!-- Sliding Color Panel -->
+    <div class="overlay-panel">
+        <h2 id="overlayTitle">Hello, Welcome!</h2>
+
+        <p id="overlayText">
+            Don't have an account? Create your account and start learning with QUEST Study Hub.
+        </p>
+
+        <button type="button" id="switchBtn">
+            Sign Up
+        </button>
+    </div>
+
+    <a href="index.html" class="back">Back to Home</a>
+
+</div>
+
+
+    <script type="module">
+        
+import { createClient } from
+"https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+const SUPABASE_URL = "https://hsmjhdorepzgjdxjlxjl.supabase.co";
+const SUPABASE_KEY = "sb_publishable_R33TA23PHKplGjG9NjP1Zw_tjmTjcVM";
+
+const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const authContainer = document.getElementById("authContainer");
+
+const loginForm = document.getElementById("loginForm");
+const signupForm = document.getElementById("signupForm");
+
+const switchBtn = document.getElementById("switchBtn");
+const overlayTitle = document.getElementById("overlayTitle");
+const overlayText = document.getElementById("overlayText");
+
+const loginMessage = document.getElementById("loginMessage");
+const signupMessage = document.getElementById("signupMessage");
+
+function changeMode(mode) {
+    const isSignup = mode === "signup";
+
+    authContainer.classList.toggle("signup-mode", isSignup);
+
+    overlayTitle.textContent = isSignup
+        ? "Welcome Back!"
+        : "Hello, Welcome!";
+
+    overlayText.textContent = isSignup
+        ? "Already have an account? Login and continue your learning journey."
+        : "Don't have an account? Create your account and start learning with QUEST Study Hub.";
+
+    switchBtn.textContent = isSignup ? "Login" : "Sign Up";
+
+    loginMessage.textContent = "";
+    signupMessage.textContent = "";
+}
+
+switchBtn.addEventListener("click", () => {
+    const isSignup = authContainer.classList.contains("signup-mode");
+
+    changeMode(isSignup ? "login" : "signup");
+});
+
+// LOGIN
+loginForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const email = document.getElementById("loginEmail").value.trim();
+    const password = document.getElementById("loginPassword").value;
+    const button = loginForm.querySelector(".submit-btn");
+
+    button.disabled = true;
+    loginMessage.textContent = "Please wait...";
+    loginMessage.style.color = "#333";
+
+    try {
+        const { error } = await supabase.auth.signInWithPassword({
+            email,
+            password
+        });
+
+        if (error) throw error;
+
+        loginMessage.textContent = "Login successful!";
+        loginMessage.style.color = "green";
+
+        window.location.href = "index.html";
+
+    } catch (error) {
+        loginMessage.textContent = error.message;
+        loginMessage.style.color = "red";
+    } finally {
+        button.disabled = false;
+    }
+});
+
+// SIGN UP
+signupForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const name = document.getElementById("signupName").value.trim();
+    const email = document.getElementById("signupEmail").value.trim();
+    const password = document.getElementById("signupPassword").value;
+
+    const button = signupForm.querySelector(".submit-btn");
+
+    button.disabled = true;
+    signupMessage.textContent = "Please wait...";
+    signupMessage.style.color = "#333";
+
+    try {
+        const { error } = await supabase.auth.signUp({
+            email,
+            password,
+            options: {
+                data: {
+                    full_name: name
+                }
+            }
+        });
+
+        if (error) throw error;
+
+        signupMessage.textContent =
+            "Account created successfully! Please login.";
+
+        signupMessage.style.color = "green";
+
+        signupForm.reset();
+
+        setTimeout(() => {
+            changeMode("login");
+        }, 1200);
+
+    } catch (error) {
+        signupMessage.textContent = error.message;
+        signupMessage.style.color = "red";
+    } finally {
+        button.disabled = false;
+    }
+});
+
+    </script>
+
+</body>
+</html>

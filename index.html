@@ -28,12 +28,21 @@
 </header>
 
     <!-- Navigation -->
-    <nav>
+    
+<nav class="main-nav">
+    <div class="nav-links">
         <a href="#home">Home</a>
         <a href="#materials">Study Material</a>
         <a href="about.html">About</a>
+        <a href="terms.html">Terms & Conditions</a>
         <a href="contact.html">Contact</a>
-    </nav>
+    </div>
+
+    <div class="account-area" id="accountArea">
+        <a href="login.html" class="login-link">Login / Sign Up</a>
+    </div>
+</nav>
+
 
     <!-- Welcome Section -->
     <section class="hero" id="home">
@@ -100,12 +109,19 @@
     </section>
 
     <!-- Footer -->
-    <footer id="contact">
-        <h3>QUEST Study Hub</h3>
-        <p>Your University Learning Partner</p>
-        <p>Made by MUHAMMAD ARSLAN</p>
-        <p>© 2026 QUEST Study Hub. All Rights Reserved.</p>
-    </footer>
+    
+<footer id="contact">
+    <h3>QUEST Study Hub</h3>
+    <p>Your University Learning Partner</p>
+
+    <p>
+        <a href="terms.html">Terms & Conditions</a>
+    </p>
+
+    <p>Made by MUHAMMAD ARSLAN</p>
+    <p>© 2026 QUEST Study Hub. All Rights Reserved.</p>
+</footer>
+
 
 <script>
  document.getElementById("searchInput").onkeypress = function(event) {
@@ -235,5 +251,148 @@ function searchMaterials() {
 }
 </script>
 
+<script type="module">
+    
+import { createClient } from
+"https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+const SUPABASE_URL = "https://hsmjhdorepzgjdxjlxjl.supabase.co";
+const SUPABASE_KEY = "YOUR_EXISTING_PUBLISHABLE_KEY";
+
+const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const accountArea = document.getElementById("accountArea");
+
+async function checkUser() {
+    const { data, error } = await supabase.auth.getSession();
+
+    if (error) {
+        console.error(error.message);
+        return;
+    }
+
+    const user = data.session?.user;
+
+    if (user) {
+        accountArea.innerHTML = `
+            <button class="profile-btn" id="profileBtn"
+                type="button" aria-label="Open profile">
+                👤
+            </button>
+
+            <button class="logout-btn" id="mainLogout"
+                type="button">
+                Logout
+            </button>
+
+            <div class="profile-dropdown" id="profileDropdown">
+                <strong>My Profile</strong>
+                <span class="profile-email" id="profileEmail"></span>
+                <button class="dropdown-logout" id="dropdownLogout"
+                    type="button">
+                    Logout
+                </button>
+            </div>
+        `;
+
+        document.getElementById("profileEmail").textContent = user.email;
+
+        const profileBtn = document.getElementById("profileBtn");
+        const dropdown = document.getElementById("profileDropdown");
+
+        profileBtn.addEventListener("click", () => {
+            dropdown.classList.toggle("show");
+        });
+
+        async function logout() {
+            const { error } = await supabase.auth.signOut({
+    scope: "global"
+});
+
+            if (error) {
+                alert(error.message);
+                return;
+            }
+
+            window.location.href = "index.html";
+        }
+
+        document.getElementById("mainLogout")
+            .addEventListener("click", logout);
+
+        document.getElementById("dropdownLogout")
+            .addEventListener("click", logout);
+
+    } else {
+        accountArea.innerHTML = `
+            <a href="login.html" class="login-link">
+                Login / Sign Up
+            </a>
+        `;
+    }
+}
+
+checkUser();
+supabase.auth.onAuthStateChange(() => {
+    checkUser();
+});
+
+// Protect website links and study material cards
+document.addEventListener("click", async function(event) {
+
+    const link = event.target.closest("a");
+    const card = event.target.closest(".card");
+
+    // Allow Login / Sign Up page
+    if (link && link.href.includes("login.html")) {
+        return;
+    }
+
+    // Allow same-page navigation links
+    if (link && link.getAttribute("href")?.startsWith("#")) {
+        return;
+    }
+
+    // Check if student is logged in
+    const { data, error } = await supabase.auth.getSession();
+
+    if (error || !data.session) {
+
+        // Protect links and cards
+        if (link || card) {
+            event.preventDefault();
+            event.stopPropagation();
+
+            window.location.href = "login.html";
+        }
+    }
+
+}, true);
+
+// Protect website links and study material cards
+document.addEventListener("click", async function(event) {
+    const link = event.target.closest("a");
+    const card = event.target.closest(".card");
+
+    if (!link && !card) return;
+
+    // Allow Login / Sign Up page
+    if (link && link.href.includes("login.html")) {
+        return;
+    }
+
+    // Stop navigation until login is checked
+    event.preventDefault();
+    event.stopPropagation();
+
+    const { data, error } = await supabase.auth.getSession();
+
+    if (error || !data.session) {
+        window.location.href = "login.html";
+    } else if (link) {
+        window.location.href = link.href;
+    }
+}, true);
+</script>
 </body>
 </html>

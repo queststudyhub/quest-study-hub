@@ -133,6 +133,20 @@
         </div>
 
     </div>
+<script type="module">
+import { createClient } from
+"https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
+const SUPABASE_URL = "https://hsmjhdorepzgjdxjlxjl.supabase.co";
+const SUPABASE_KEY = "sb_publishable_R33TA23PHKplGjG9NjP1Zw_tjmTjcVM";
+
+const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const { data, error } = await supabase.auth.getSession();
+
+if (error || !data.session) {
+    window.location.replace("login.html");
+}
+</script>
 </body>
 </html>
