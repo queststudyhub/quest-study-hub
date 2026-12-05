@@ -288,7 +288,12 @@
         width: 100%;
     }
 }
- 
+.password-box {
+    position: relative;
+    width: 100%;
+}
+
+
     </style>
 </head>
 
@@ -309,11 +314,12 @@
                     placeholder="Enter your email" required>
             </div>
 
-            <div class="field">
-                <label for="loginPassword">Password</label>
-                <input type="password" id="loginPassword"
-                    placeholder="Enter password" required>
-            </div>
+            <div class="password-box">
+    <input type="password" id="loginPassword"
+        placeholder="Enter password" required>
+    <button type="button" class="toggle-password"
+        data-target="loginPassword" aria-label="Show password">
+</div>
 
             <button type="submit" class="submit-btn">
                 Login
@@ -325,35 +331,51 @@
 
     <!-- Sign Up Form -->
     <div class="form-panel signup-panel">
-        <h1>Create Account</h1>
-        <p class="subtitle">Join QUEST Study Hub</p>
+    <h1>Create Account</h1>
+    <p class="subtitle">Join QUEST Study Hub</p>
 
-        <form id="signupForm">
-            <div class="field">
-                <label for="signupName">Full Name</label>
-                <input type="text" id="signupName"
-                    placeholder="Enter your name" required>
-            </div>
+    <form id="signupForm">
 
-            <div class="field">
-                <label for="signupEmail">Email Address</label>
-                <input type="email" id="signupEmail"
-                    placeholder="Enter your email" required>
-            </div>
+        <div class="field">
+            <label for="signupName">Full Name</label>
+            <input type="text" id="signupName"
+                placeholder="Enter your name" required>
+        </div>
 
-            <div class="field">
-                <label for="signupPassword">Password</label>
+        <div class="field">
+            <label for="signupEmail">Email Address</label>
+            <input type="email" id="signupEmail"
+                placeholder="Enter your email" required>
+        </div>
+
+        <div class="field">
+            <label for="signupPassword">Password</label>
+
+            <div class="password-box">
                 <input type="password" id="signupPassword"
                     placeholder="Create password" minlength="6" required>
+
+                <button type="button" class="toggle-password"
+                    data-target="signupPassword"
+                    aria-label="Show password">
+
+                    <svg viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2">
+                        <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/>
+                        <circle cx="12" cy="12" r="3"/>
+                    </svg>
+                </button>
             </div>
+        </div>
 
-            <button type="submit" class="submit-btn">
-                Create Account
-            </button>
-        </form>
+        <button type="submit" class="submit-btn">
+            Create Account
+        </button>
 
-        <p id="signupMessage" aria-live="polite"></p>
-    </div>
+    </form>
+
+    <p id="signupMessage" aria-live="polite"></p>
+</div>
 
     <!-- Sliding Color Panel -->
     <div class="overlay-panel">
@@ -498,7 +520,6 @@ signupForm.addEventListener("submit", async (event) => {
         button.disabled = false;
     }
 });
-
     </script>
 
 </body>
