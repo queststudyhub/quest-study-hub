@@ -845,15 +845,22 @@ nav.main-nav .account-area {
         z-index: 10;
     }
 
-    .main-nav .nav-links {
-        display: none !important;
-        flex-direction: column;
-        width: 100%;
-        order: 3;
-        gap: 0;
-        padding-top: 8px;
-        background: #102A43;
-    }
+    
+.main-nav .nav-links {
+    display: none !important;
+    flex-direction: column;
+    width: 100%;
+    order: 3;
+    gap: 0;
+    padding-top: 8px;
+    background: #102A43;
+
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 9999;
+}
+
 
     .main-nav.menu-open .nav-links {
         display: flex !important;
