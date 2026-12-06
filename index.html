@@ -50,13 +50,11 @@
         <a href="terms.html">Terms & Conditions</a>
         <a href="contact.html">Contact</a>
 
-        <div class="account-area" id="accountArea">
-            <a href="login.html" class="login-link">
-                Login / Sign Up
-            </a>
-        </div>
+        <div id="mobileLogin"></div>
 
     </div>
+
+    <div class="account-area" id="accountArea"></div>
 
 </nav>
 
@@ -280,6 +278,7 @@ const SUPABASE_KEY = "YOUR_EXISTING_PUBLISHABLE_KEY";
 const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const accountArea = document.getElementById("accountArea");
+const mobileLogin = document.getElementById("mobileLogin");
 
 async function checkUser() {
     const { data, error } = await supabase.auth.getSession();
@@ -305,6 +304,7 @@ async function checkUser() {
 
             <div class="profile-dropdown" id="profileDropdown">
                 <strong>My Profile</strong>
+                <span class="profile-name" id="profileName"></span>
                 <span class="profile-email" id="profileEmail"></span>
                 <button class="dropdown-logout" id="dropdownLogout"
                     type="button">
@@ -314,6 +314,8 @@ async function checkUser() {
         `;
 
         document.getElementById("profileEmail").textContent = user.email;
+        document.getElementById("profileName").textContent =
+            user.user_metadata?.full_name || "User";
 
         const profileBtn = document.getElementById("profileBtn");
         const dropdown = document.getElementById("profileDropdown");
@@ -341,13 +343,16 @@ async function checkUser() {
         document.getElementById("dropdownLogout")
             .addEventListener("click", logout);
 
-    } else {
-        accountArea.innerHTML = `
-            <a href="login.html" class="login-link">
-                Login / Sign Up
-            </a>
-        `;
-    }
+   } else {
+    accountArea.innerHTML = "";
+
+    mobileLogin.innerHTML = `
+        <a href="login.html" class="login-link">
+            Login / Sign Up
+        </a>
+    `;
+}
+
 }
 
 checkUser();
@@ -415,21 +420,17 @@ document.addEventListener("click", async function(event) {
 
 // Mobile Navigation Menu
 
-document.addEventListener("DOMContentLoaded", function () {
+const menuToggle = document.getElementById("menuToggle");
+const mainNav = document.querySelector(".main-nav");
 
-    const menuToggle = document.getElementById("menuToggle");
-    const mainNav = document.querySelector(".main-nav");
-
-    if (!menuToggle || !mainNav) {
-        console.error("Navigation menu elements not found!");
-        return;
-    }
+if (menuToggle && mainNav) {
 
     menuToggle.addEventListener("click", function () {
 
         const isOpen = mainNav.classList.toggle("menu-open");
 
         menuToggle.setAttribute("aria-expanded", isOpen);
+
         menuToggle.setAttribute(
             "aria-label",
             isOpen ? "Close navigation menu" : "Open navigation menu"
@@ -440,25 +441,21 @@ document.addEventListener("DOMContentLoaded", function () {
     document.querySelectorAll(".nav-links a").forEach(function (link) {
 
         link.addEventListener("click", function () {
+
             mainNav.classList.remove("menu-open");
+
             menuToggle.setAttribute("aria-expanded", "false");
-            menuToggle.setAttribute("aria-label", "Open navigation menu");
+
+            menuToggle.setAttribute(
+                "aria-label",
+                "Open navigation menu"
+            );
+
         });
 
     });
 
-});
-
-
-// Close menu after clicking a navigation link
-document.querySelectorAll(".nav-links a").forEach(link => {
-    link.addEventListener("click", () => {
-        mainNav.classList.remove("menu-open");
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.setAttribute("aria-label", "Open navigation menu");
-    });
-});
-
+}
 </script>
 
 </body>

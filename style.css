@@ -887,3 +887,61 @@ nav.main-nav .account-area {
         text-align: left;
     }
 }
+
+/* Mobile Profile Icon */
+@media (max-width: 768px) {
+
+    nav.main-nav .account-area {
+        position: absolute !important;
+        right: 62px !important;
+        top: 4px !important;
+        width: 42px !important;
+        height: 42px !important;
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        z-index: 10001;
+    }
+
+    nav.main-nav .profile-btn {
+        display: flex !important;
+        width: 42px;
+        height: 42px;
+        align-items: center;
+        justify-content: center;
+        font-size: 23px;
+        background: transparent;
+        border: none;
+        color: white;
+        cursor: pointer;
+    }
+
+    nav.main-nav .account-area > .logout-btn {
+        display: none !important;
+    }
+
+    nav.main-nav .menu-toggle {
+        right: 10px !important;
+        top: 4px !important;
+        z-index: 10002;
+    }
+}
+
+.profile-dropdown .profile-name,
+.profile-dropdown .profile-email {
+    display: block;
+    width: 100%;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.profile-dropdown .profile-name {
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+.profile-dropdown .profile-email {
+    font-size: 12px;
+    margin-top: 5px;
+}
