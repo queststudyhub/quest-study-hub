@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://queststudyhub.github.io/quest-study-hub/sitemap.xml
